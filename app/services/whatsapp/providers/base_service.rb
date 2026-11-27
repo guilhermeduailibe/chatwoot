@@ -27,6 +27,19 @@ class Whatsapp::Providers::BaseService
     raise 'Overwrite this method in child class'
   end
 
+  # [custom/secran] Prefixes messages sent by a human agent with their name,
+  # e.g. "*Fulano:* mensagem". Bots, automations and campaigns are left as is.
+  def outgoing_content_with_agent_name(message)
+    content = message.outgoing_content
+    return content if content.blank?
+    return content unless message.sender.is_a?(User)
+
+    agent_name = message.sender.available_name.to_s.strip
+    return content if agent_name.blank?
+
+    "*#{agent_name}:* #{content}"
+  end
+
   def error_message
     raise 'Overwrite this method in child class'
   end
