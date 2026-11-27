@@ -43,7 +43,7 @@ describe Whatsapp::Providers::WhatsappCloudService do
               messaging_product: 'whatsapp',
               context: nil,
               to: '+123456789',
-              text: { body: message.content },
+              text: { body: "*#{message.sender.available_name}:* #{message.content}" },
               type: 'text'
             }.to_json
           )
@@ -60,7 +60,7 @@ describe Whatsapp::Providers::WhatsappCloudService do
               messaging_product: 'whatsapp',
               context: nil,
               to: '+123456789',
-              text: { body: message.content },
+              text: { body: "*#{message.sender.available_name}:* #{message.content}" },
               type: 'text'
             }.to_json
           )
@@ -78,7 +78,7 @@ describe Whatsapp::Providers::WhatsappCloudService do
                 message_id: message.source_id
               },
               to: '+123456789',
-              text: { body: message_with_reply.content },
+              text: { body: "*#{message_with_reply.sender.available_name}:* #{message_with_reply.content}" },
               type: 'text'
             }.to_json
           )
@@ -87,6 +87,7 @@ describe Whatsapp::Providers::WhatsappCloudService do
       end
 
       it 'calls message endpoints for image attachment message messages' do
+        agent_caption = "*#{message.sender.available_name}:* #{message.content}"
         attachment = message.attachments.new(account_id: message.account_id, file_type: :image)
         attachment.file.attach(io: Rails.root.join('spec/assets/avatar.png').open, filename: 'avatar.png', content_type: 'image/png')
         attachment.save!
@@ -97,7 +98,7 @@ describe Whatsapp::Providers::WhatsappCloudService do
                                    messaging_product: 'whatsapp',
                                    to: '+123456789',
                                    type: 'image',
-                                   image: WebMock::API.hash_including({ caption: message.content, id: 'uploaded_media_id' })
+                                   image: WebMock::API.hash_including({ caption: agent_caption, id: 'uploaded_media_id' })
                                  })
           )
           .to_return(status: 200, body: whatsapp_response.to_json, headers: response_headers)
@@ -105,6 +106,7 @@ describe Whatsapp::Providers::WhatsappCloudService do
       end
 
       it 'calls message endpoints for document attachment message messages' do
+        agent_caption = "*#{message.sender.available_name}:* #{message.content}"
         attachment = message.attachments.new(account_id: message.account_id, file_type: :file)
         attachment.file.attach(io: Rails.root.join('spec/assets/sample.pdf').open, filename: 'sample.pdf', content_type: 'application/pdf')
         attachment.save!
@@ -117,7 +119,7 @@ describe Whatsapp::Providers::WhatsappCloudService do
                                    messaging_product: 'whatsapp',
                                    to: '+123456789',
                                    type: 'document',
-                                   document: WebMock::API.hash_including({ filename: 'sample.pdf', caption: message.content,
+                                   document: WebMock::API.hash_including({ filename: 'sample.pdf', caption: agent_caption,
                                                                            id: 'uploaded_media_id' })
                                  })
           )
@@ -338,7 +340,7 @@ describe Whatsapp::Providers::WhatsappCloudService do
             context: nil,
             recipient_type: 'individual',
             recipient: bsuid,
-            text: { body: message.content },
+            text: { body: "*#{message.sender.available_name}:* #{message.content}" },
             type: 'text'
           }.to_json
         )
@@ -355,7 +357,7 @@ describe Whatsapp::Providers::WhatsappCloudService do
             context: nil,
             recipient_type: 'individual',
             recipient: parent_bsuid,
-            text: { body: message.content },
+            text: { body: "*#{message.sender.available_name}:* #{message.content}" },
             type: 'text'
           }.to_json
         )

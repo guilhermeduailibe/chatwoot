@@ -133,7 +133,7 @@ class Whatsapp::Providers::WhatsappCloudService < Whatsapp::Providers::BaseServi
         messaging_product: 'whatsapp',
         context: whatsapp_reply_context(message),
         **recipient_params(phone_number),
-        text: { body: message.outgoing_content },
+        text: { body: outgoing_content_with_agent_name(message) },
         type: 'text'
       }.to_json
     )
@@ -188,7 +188,7 @@ class Whatsapp::Providers::WhatsappCloudService < Whatsapp::Providers::BaseServi
   def build_attachment_content(type, attachment, message)
     # Referencing uploaded media by id avoids Meta's fwdproxy download, which is rate limited per ASN (error 131053).
     type_content = Whatsapp::MediaUploadService.new(whatsapp_channel, attachment).perform || { 'link' => attachment.download_url }
-    type_content['caption'] = message.outgoing_content unless %w[audio sticker].include?(type)
+    type_content['caption'] = outgoing_content_with_agent_name(message) unless %w[audio sticker].include?(type)
     type_content['filename'] = attachment.file.filename if type == 'document'
     type_content['voice'] = true if voice_message?(type, attachment)
     type_content

@@ -64,7 +64,7 @@ describe Whatsapp::SendOnWhatsappService do
         stub_request(:post, 'https://waba.360dialog.io/v1/messages')
           .with(
             headers: headers,
-            body: { 'to' => '123456789', 'text' => { 'body' => 'test' }, 'type' => 'text' }.to_json
+            body: { 'to' => '123456789', 'text' => { 'body' => "*#{message.sender.available_name}:* test" }, 'type' => 'text' }.to_json
           )
           .to_return(status: 200, body: success_response, headers: { 'content-type' => 'application/json' })
 
@@ -317,7 +317,7 @@ describe Whatsapp::SendOnWhatsappService do
             headers: headers,
             body: {
               to: '123456789',
-              text: { body: message.content },
+              text: { body: "*#{message.sender.available_name}:* #{message.content}" },
               type: 'text'
             }.to_json
           ).to_return(status: 200, body: success_response, headers: { 'content-type' => 'application/json' })
