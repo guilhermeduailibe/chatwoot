@@ -5,6 +5,8 @@ on:
   push:
     branches:
       - custom/secran
+    paths-ignore:
+      - '**.md'
   workflow_dispatch:
 
 permissions:
