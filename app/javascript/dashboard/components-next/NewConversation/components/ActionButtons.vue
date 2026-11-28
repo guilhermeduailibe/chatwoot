@@ -83,10 +83,9 @@ const isRegularMessageMode = computed(() => {
   return !props.isWhatsappInbox && !props.isTwilioWhatsAppInbox;
 });
 
+// [custom/secran] Message signatures are disabled.
 const shouldShowSignatureButton = computed(() => {
-  return (
-    props.hasSelectedInbox && isRegularMessageMode.value && !props.voiceEnabled
-  );
+  return false;
 });
 
 const setSignature = () => {

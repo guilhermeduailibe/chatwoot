@@ -91,16 +91,12 @@ const setSignatureFlagForInbox = (channelType, value, updateUISettings) => {
 };
 
 /**
- * Fetches the signature flag for a specific channel type from UI settings.
- * @param {string} channelType - The type of the channel.
- * @param {Object} uiSettings - Reactive UI settings object.
- * @returns {boolean} The value of the signature enabled flag.
+ * [custom/secran] Message signatures are disabled for every agent and channel:
+ * the agent's name is already added to outgoing WhatsApp messages.
+ * @returns {boolean} Always false.
  */
-const fetchSignatureFlagFromUISettings = (channelType, uiSettings) => {
-  if (!channelType) return false;
-
-  const slugifiedChannel = slugifyChannel(channelType);
-  return uiSettings.value[`${slugifiedChannel}_signature_enabled`];
+const fetchSignatureFlagFromUISettings = () => {
+  return false;
 };
 
 /**

@@ -235,8 +235,8 @@ export default {
       }
     },
     showMessageSignatureButton() {
-      if (this.isEditorDisabled) return false;
-      return !this.isOnPrivateNote;
+      // [custom/secran] Message signatures are disabled.
+      return false;
     },
     sendWithSignature() {
       // channelType is sourced from inboxMixin

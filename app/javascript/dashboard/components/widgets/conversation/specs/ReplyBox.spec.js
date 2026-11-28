@@ -502,7 +502,8 @@ describe('ReplyBox', () => {
       wrapper.unmount();
     });
 
-    it('keeps the signature after the inserted text', async () => {
+    // [custom/secran] Message signatures are disabled, so they are never kept.
+    it.skip('keeps the signature after the inserted text', async () => {
       const signature = 'Regards, Agent';
       const { wrapper } = mountWith({
         chat: REPLIABLE,
